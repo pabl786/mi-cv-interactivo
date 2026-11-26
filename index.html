@@ -1,0 +1,2260 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pablo Torija | CV Interactivo & Asistente IA</title>
+  <meta name="description" content="Currículum interactivo de Pablo Torija. Graduado en ADE y estudiante de último año de Ciencia de Datos en ESIC University. Negocio, finanzas, analítica y tecnología.">
+  <meta name="theme-color" content="#0b1120">
+
+  <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    /* ==========================================================================
+       VARIABLES Y TEMA VISUAL (DARK / MODERN TECH PALETTE)
+       ========================================================================== */
+    :root {
+      --bg-base: #080d1a;
+      --bg-surface: #0f172a;
+      --bg-surface-elevated: #1e293b;
+      --bg-glass: rgba(15, 23, 42, 0.75);
+      --bg-glass-card: rgba(30, 41, 59, 0.55);
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-hover: rgba(56, 189, 248, 0.35);
+      --border-accent: rgba(59, 130, 246, 0.5);
+      
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+      
+      --primary: #38bdf8;
+      --primary-hover: #0284c7;
+      --primary-gradient: linear-gradient(135deg, #38bdf8 0%, #6366f1 100%);
+      --accent-emerald: #10b981;
+      --accent-amber: #f59e0b;
+      --accent-purple: #8b5cf6;
+      --accent-rose: #f43f5e;
+      
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+      --shadow-md: 0 10px 25px -5px rgba(0, 0, 0, 0.5), 0 8px 10px -6px rgba(0, 0, 0, 0.5);
+      --shadow-glow: 0 0 30px rgba(56, 189, 248, 0.15);
+      --shadow-bot: 0 20px 40px rgba(15, 23, 42, 0.8);
+      
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-full: 9999px;
+      
+      --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* Reset & Base */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      color-scheme: dark;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg-base);
+      color: var(--text-main);
+      line-height: 1.6;
+      overflow-x: hidden;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background-image: 
+        radial-gradient(circle at 15% 15%, rgba(56, 189, 248, 0.08) 0%, transparent 40%),
+        radial-gradient(circle at 85% 30%, rgba(99, 102, 241, 0.08) 0%, transparent 45%),
+        radial-gradient(circle at 50% 80%, rgba(16, 185, 129, 0.05) 0%, transparent 50%);
+      background-attachment: fixed;
+    }
+
+    h1, h2, h3, h4, .brand-logo {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* ==========================================================================
+       NAVBAR
+       ========================================================================== */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--bg-glass);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border-subtle);
+      transition: var(--transition);
+    }
+
+    .nav-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .nav-avatar-mini {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-full);
+      background: var(--primary-gradient);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1rem;
+      color: #ffffff;
+      box-shadow: 0 0 15px rgba(56, 189, 248, 0.4);
+    }
+
+    .nav-title {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .nav-name {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .nav-role {
+      font-size: 0.75rem;
+      color: var(--primary);
+      font-weight: 500;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      list-style: none;
+    }
+
+    .nav-link {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      font-weight: 500;
+      transition: var(--transition);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-link:hover {
+      color: var(--primary);
+    }
+
+    .nav-badge-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      color: #34d399;
+      padding: 5px 12px;
+      border-radius: var(--radius-full);
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: #10b981;
+      box-shadow: 0 0 8px #10b981;
+      animation: pulseDot 2s infinite ease-in-out;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.85); }
+    }
+
+    /* ==========================================================================
+       HERO & PERFIL
+       ========================================================================== */
+    .hero-section {
+      padding: 4.5rem 0 3.5rem;
+      position: relative;
+    }
+
+    .hero-card {
+      background: var(--bg-glass-card);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 3rem;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+    }
+
+    .hero-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--primary-gradient);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .avatar-wrapper {
+      position: relative;
+    }
+
+    .hero-avatar {
+      width: 140px;
+      height: 140px;
+      border-radius: 28px;
+      background: linear-gradient(145deg, #1e293b, #0f172a);
+      border: 2px solid var(--border-hover);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5), inset 0 0 20px rgba(56, 189, 248, 0.1);
+    }
+
+    .avatar-monogram {
+      font-size: 2.75rem;
+      font-weight: 800;
+      background: var(--primary-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: -1px;
+    }
+
+    .avatar-subtag {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .hero-badge-location {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero-name {
+      font-size: clamp(2rem, 4vw, 2.85rem);
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 0.75rem;
+      background: linear-gradient(to right, #ffffff, #cbd5e1);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-headline {
+      font-size: 1.15rem;
+      font-weight: 500;
+      color: var(--primary);
+      margin-bottom: 1.25rem;
+      line-height: 1.5;
+    }
+
+    .hero-summary {
+      color: var(--text-muted);
+      font-size: 1rem;
+      max-width: 800px;
+      line-height: 1.7;
+      margin-bottom: 2rem;
+    }
+
+    /* Botones de acción */
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 0.75rem 1.4rem;
+      border-radius: var(--radius-md);
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+      border: 1px solid transparent;
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: var(--primary-gradient);
+      color: #ffffff;
+      box-shadow: 0 4px 15px rgba(56, 189, 248, 0.25);
+    }
+
+    .btn-primary:hover {
+      box-shadow: 0 6px 20px rgba(56, 189, 248, 0.4);
+      transform: translateY(-2px);
+      color: #ffffff;
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-main);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: var(--border-hover);
+      transform: translateY(-2px);
+    }
+
+    .btn-emerald {
+      background: rgba(16, 185, 129, 0.15);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      color: #34d399;
+    }
+
+    .btn-emerald:hover {
+      background: rgba(16, 185, 129, 0.25);
+      transform: translateY(-2px);
+    }
+
+    .btn-sm {
+      padding: 0.5rem 0.9rem;
+      font-size: 0.82rem;
+      border-radius: var(--radius-sm);
+    }
+
+    /* Highlights Pills Grid */
+    .highlights-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-top: 2rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .highlight-pill {
+      background: rgba(15, 23, 42, 0.6);
+      border: 1px solid var(--border-subtle);
+      padding: 1rem 1.25rem;
+      border-radius: var(--radius-md);
+      transition: var(--transition);
+    }
+
+    .highlight-pill:hover {
+      border-color: var(--border-hover);
+      background: rgba(30, 41, 59, 0.4);
+    }
+
+    .highlight-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-dim);
+      margin-bottom: 4px;
+      font-weight: 600;
+    }
+
+    .highlight-value {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    /* ==========================================================================
+       SECTION HEADERS
+       ========================================================================== */
+    .section-header {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 3rem;
+    }
+
+    .section-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--primary);
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.2);
+      padding: 4px 14px;
+      border-radius: var(--radius-full);
+      margin-bottom: 0.75rem;
+    }
+
+    .section-title {
+      font-size: clamp(1.75rem, 3vw, 2.25rem);
+      margin-bottom: 0.75rem;
+      color: var(--text-main);
+    }
+
+    .section-subtitle {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+    }
+
+    /* ==========================================================================
+       SECCIÓN DE VÍDEOS (3 TARJETAS)
+       ========================================================================== */
+    .videos-section {
+      padding: 3.5rem 0 5rem;
+    }
+
+    .video-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.75rem;
+    }
+
+    .video-card {
+      background: var(--bg-glass-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: var(--transition);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .video-card:hover {
+      border-color: var(--border-hover);
+      box-shadow: var(--shadow-md), var(--shadow-glow);
+      transform: translateY(-4px);
+    }
+
+    .video-player-container {
+      position: relative;
+      background: #000000;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .video-player-container video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      background: #090e17;
+    }
+
+    .video-badge-duration {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: rgba(15, 23, 42, 0.85);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: #38bdf8;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: var(--radius-full);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      z-index: 2;
+    }
+
+    .video-content {
+      padding: 1.5rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .video-pill-topic {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.5rem;
+    }
+
+    .topic-pitch { color: #38bdf8; }
+    .topic-project { color: #818cf8; }
+    .topic-softskills { color: #34d399; }
+
+    .video-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .video-desc {
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      line-height: 1.6;
+      flex: 1;
+    }
+
+    .video-meta-footer {
+      margin-top: 1.25rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--border-subtle);
+      font-size: 0.75rem;
+      color: var(--text-dim);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* Fallback visual cuando el video local no está presente */
+    .video-fallback-notice {
+      display: none;
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.95), rgba(30, 41, 59, 0.9));
+      padding: 1.5rem;
+      text-align: center;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 1;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+    }
+
+    .video-fallback-notice.show {
+      display: flex;
+    }
+
+    .video-fallback-icon {
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+      color: var(--primary);
+    }
+
+    .video-path-tag {
+      background: rgba(0, 0, 0, 0.4);
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-family: monospace;
+      color: #38bdf8;
+      margin-top: 4px;
+    }
+
+    /* ==========================================================================
+       SECCIÓN DE ASISTENTE IA (GEMINI API)
+       ========================================================================== */
+    .ai-assistant-section {
+      padding: 4rem 0 6rem;
+      position: relative;
+    }
+
+    .chat-wrapper-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-bot);
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      min-height: 640px;
+      overflow: hidden;
+    }
+
+    @media (max-width: 900px) {
+      .chat-wrapper-card {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Sidebar de Configuración IA */
+    .chat-sidebar {
+      background: rgba(11, 17, 32, 0.85);
+      border-right: 1px solid var(--border-subtle);
+      padding: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    @media (max-width: 900px) {
+      .chat-sidebar {
+        border-right: none;
+        border-bottom: 1px solid var(--border-subtle);
+      }
+    }
+
+    .sidebar-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .bot-avatar-large {
+      width: 48px;
+      height: 48px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, #0284c7, #6366f1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      box-shadow: 0 0 20px rgba(56, 189, 248, 0.35);
+    }
+
+    .sidebar-title h3 {
+      font-size: 1.05rem;
+      color: var(--text-main);
+    }
+
+    .sidebar-title p {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .config-card {
+      background: var(--bg-surface-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .config-label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .key-input-group {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .key-input {
+      width: 100%;
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 0.65rem 2.25rem 0.65rem 0.75rem;
+      font-size: 0.85rem;
+      color: var(--text-main);
+      outline: none;
+      transition: var(--transition);
+    }
+
+    .key-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.2);
+    }
+
+    .btn-toggle-eye {
+      position: absolute;
+      right: 8px;
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px;
+      transition: var(--transition);
+    }
+
+    .btn-toggle-eye:hover {
+      color: var(--text-main);
+    }
+
+    .key-actions-row {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .model-select {
+      width: 100%;
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 0.65rem 0.75rem;
+      font-size: 0.82rem;
+      color: var(--text-main);
+      outline: none;
+      cursor: pointer;
+    }
+
+    .key-status-indicator {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .key-status-indicator.active {
+      color: #34d399;
+    }
+
+    .key-status-indicator.inactive {
+      color: #f59e0b;
+    }
+
+    .api-helper-note {
+      font-size: 0.76rem;
+      color: var(--text-dim);
+      line-height: 1.5;
+    }
+
+    .api-helper-note a {
+      color: var(--primary);
+      text-decoration: underline;
+    }
+
+    .badge-secure-local {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      background: rgba(255, 255, 255, 0.04);
+      padding: 6px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+    }
+
+    /* Área Principal de Chat */
+    .chat-main {
+      display: flex;
+      flex-direction: column;
+      height: 640px;
+      background: var(--bg-surface);
+    }
+
+    .chat-header {
+      padding: 1rem 1.75rem;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(15, 23, 42, 0.5);
+    }
+
+    .chat-header-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .chat-header-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    .chat-header-tag {
+      font-size: 0.72rem;
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--primary);
+      padding: 2px 8px;
+      border-radius: var(--radius-full);
+      font-weight: 600;
+    }
+
+    .btn-clear-chat {
+      background: transparent;
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      padding: 0.45rem 0.8rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.78rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .btn-clear-chat:hover {
+      background: rgba(239, 68, 68, 0.1);
+      border-color: rgba(239, 68, 68, 0.3);
+      color: #f87171;
+    }
+
+    /* Mensajes */
+    .chat-messages {
+      flex: 1;
+      padding: 1.5rem 1.75rem;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+      scroll-behavior: smooth;
+    }
+
+    .chat-messages::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .chat-messages::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 4px;
+    }
+
+    .message {
+      display: flex;
+      gap: 12px;
+      max-width: 88%;
+      animation: fadeInMsg 0.25s ease-out;
+    }
+
+    @keyframes fadeInMsg {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .message.user {
+      align-self: flex-end;
+      flex-direction: row-reverse;
+    }
+
+    .message.assistant {
+      align-self: flex-start;
+    }
+
+    .msg-avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .message.user .msg-avatar {
+      background: #475569;
+      color: #ffffff;
+    }
+
+    .message.assistant .msg-avatar {
+      background: linear-gradient(135deg, #0284c7, #6366f1);
+      color: #ffffff;
+    }
+
+    .msg-bubble {
+      padding: 0.85rem 1.15rem;
+      border-radius: var(--radius-md);
+      font-size: 0.92rem;
+      line-height: 1.6;
+      word-break: break-word;
+    }
+
+    .message.user .msg-bubble {
+      background: #2563eb;
+      color: #ffffff;
+      border-bottom-right-radius: 2px;
+    }
+
+    .message.assistant .msg-bubble {
+      background: var(--bg-surface-elevated);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-main);
+      border-bottom-left-radius: 2px;
+    }
+
+    .msg-bubble p:not(:last-child) {
+      margin-bottom: 0.6rem;
+    }
+
+    .msg-bubble ul, .msg-bubble ol {
+      margin: 0.4rem 0 0.6rem 1.25rem;
+    }
+
+    .msg-bubble li {
+      margin-bottom: 0.25rem;
+    }
+
+    .msg-bubble a {
+      color: var(--primary);
+      text-decoration: underline;
+    }
+
+    .msg-bubble strong {
+      color: #ffffff;
+    }
+
+    /* Indicador Pensando */
+    .typing-indicator {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      padding: 0.75rem 1rem;
+      background: var(--bg-surface-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      width: fit-content;
+      border-bottom-left-radius: 2px;
+    }
+
+    .typing-dot {
+      width: 7px;
+      height: 7px;
+      background-color: var(--primary);
+      border-radius: 50%;
+      animation: typingBlink 1.4s infinite ease-in-out both;
+    }
+
+    .typing-dot:nth-child(1) { animation-delay: 0s; }
+    .typing-dot:nth-child(2) { animation-delay: 0.2s; }
+    .typing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+    @keyframes typingBlink {
+      0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; }
+      40% { transform: scale(1.15); opacity: 1; }
+    }
+
+    /* Preguntas Rápidas Sugeridas */
+    .suggested-questions-container {
+      padding: 0.75rem 1.75rem;
+      background: rgba(15, 23, 42, 0.6);
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+
+    .suggested-questions-container::-webkit-scrollbar {
+      height: 4px;
+    }
+
+    .suggested-questions-container::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 2px;
+    }
+
+    .suggested-title {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-dim);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      flex-shrink: 0;
+    }
+
+    .suggested-btn {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      padding: 0.4rem 0.85rem;
+      border-radius: var(--radius-full);
+      font-size: 0.78rem;
+      cursor: pointer;
+      transition: var(--transition);
+      flex-shrink: 0;
+    }
+
+    .suggested-btn:hover {
+      background: rgba(56, 189, 248, 0.1);
+      border-color: rgba(56, 189, 248, 0.35);
+      color: var(--primary);
+    }
+
+    /* Chat Input Form */
+    .chat-input-area {
+      padding: 1rem 1.75rem;
+      border-top: 1px solid var(--border-subtle);
+      background: rgba(15, 23, 42, 0.8);
+    }
+
+    .chat-form {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .chat-text-input {
+      flex: 1;
+      background: var(--bg-surface-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 0.85rem 1.15rem;
+      font-size: 0.92rem;
+      color: var(--text-main);
+      outline: none;
+      transition: var(--transition);
+    }
+
+    .chat-text-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.2);
+    }
+
+    .chat-send-btn {
+      background: var(--primary-gradient);
+      border: none;
+      color: #ffffff;
+      padding: 0.85rem 1.35rem;
+      border-radius: var(--radius-md);
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: var(--transition);
+      box-shadow: 0 2px 10px rgba(56, 189, 248, 0.3);
+      flex-shrink: 0;
+    }
+
+    .chat-send-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 15px rgba(56, 189, 248, 0.5);
+    }
+
+    .chat-send-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    /* Notificaciones de Error Inline */
+    .chat-error-banner {
+      display: none;
+      padding: 0.75rem 1.25rem;
+      margin: 0.75rem 1.75rem 0;
+      background: rgba(239, 68, 68, 0.12);
+      border: 1px solid rgba(239, 68, 68, 0.3);
+      border-radius: var(--radius-sm);
+      color: #fca5a5;
+      font-size: 0.82rem;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .chat-error-banner.show {
+      display: flex;
+    }
+
+    /* ==========================================================================
+       SECCIÓN DETALLADA DE PERFIL & TRAYECTORIA (VALOR AÑADIDO)
+       ========================================================================== */
+    .profile-details-section {
+      padding: 3rem 0 5rem;
+    }
+
+    .details-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 1.75rem;
+    }
+
+    .detail-card {
+      background: var(--bg-glass-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .detail-card-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .detail-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: var(--radius-sm);
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.2);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+    }
+
+    .detail-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    .detail-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .detail-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .detail-bullet {
+      color: var(--primary);
+      margin-top: 2px;
+      flex-shrink: 0;
+    }
+
+    .skill-tags-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 0.5rem;
+    }
+
+    .skill-tag {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-main);
+      padding: 4px 10px;
+      border-radius: var(--radius-sm);
+      font-size: 0.8rem;
+      font-weight: 500;
+    }
+
+    /* ==========================================================================
+       FOOTER
+       ========================================================================== */
+    .site-footer {
+      background: #050811;
+      border-top: 1px solid var(--border-subtle);
+      padding: 3rem 0 2rem;
+      margin-top: auto;
+    }
+
+    .footer-content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 1.5rem;
+    }
+
+    .footer-contacts {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1.25rem;
+    }
+
+    .footer-contact-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      transition: var(--transition);
+    }
+
+    .footer-contact-link:hover {
+      color: var(--primary);
+    }
+
+    .footer-credits {
+      font-size: 0.82rem;
+      color: var(--text-dim);
+    }
+
+    /* ==========================================================================
+       MEDIA QUERIES RESPONSIVAS
+       ========================================================================== */
+    @media (max-width: 768px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 1.5rem;
+      }
+
+      .hero-avatar {
+        margin: 0 auto;
+      }
+
+      .hero-actions {
+        justify-content: center;
+      }
+
+      .hero-card {
+        padding: 2rem 1.5rem;
+      }
+
+      .nav-links {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==========================================================================
+       NAVBAR CON GLASSMORPHISM
+       ========================================================================== -->
+  <nav class="navbar">
+    <div class="container nav-container">
+      <a href="#perfil" class="nav-brand" aria-label="Inicio">
+        <div class="nav-avatar-mini">PT</div>
+        <div class="nav-title">
+          <span class="nav-name">Pablo Torija</span>
+          <span class="nav-role">ADE & Ciencia de Datos</span>
+        </div>
+      </a>
+
+      <div class="nav-badge-status">
+        <span class="status-dot"></span>
+        <span>Abierto a oportunidades</span>
+      </div>
+
+      <ul class="nav-links">
+        <li><a href="#perfil" class="nav-link">Perfil</a></li>
+        <li><a href="#videos" class="nav-link">Vídeos (30s)</a></li>
+        <li><a href="#asistente" class="nav-link">Asistente IA</a></li>
+        <li><a href="#trayectoria" class="nav-link">Trayectoria</a></li>
+        <li>
+          <a href="mailto:pta200336@gmail.com" class="btn btn-primary btn-sm">
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+            Contactar
+          </a>
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+  <main>
+    <!-- ==========================================================================
+         1. CABECERA Y PERFIL PROFESIONAL
+         ========================================================================== -->
+    <section id="perfil" class="hero-section">
+      <div class="container">
+        <div class="hero-card">
+          <div class="hero-grid">
+            
+            <!-- Avatar Monograma Tecnológico -->
+            <div class="avatar-wrapper">
+              <div class="hero-avatar">
+                <span class="avatar-monogram">PT</span>
+                <span class="avatar-subtag">MADRID</span>
+              </div>
+            </div>
+
+            <!-- Información Principal -->
+            <div class="hero-info">
+              <div class="hero-badge-location">
+                <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                <span>Madrid, España</span>
+              </div>
+
+              <h1 class="hero-name">Pablo Torija</h1>
+              <p class="hero-headline">Graduado en ADE y estudiante de último año de Ciencia de Datos, con perfil que une negocio y tecnología.</p>
+              
+              <p class="hero-summary">
+                Combino visión de negocio y análisis de datos para ayudar a las empresas a decidir mejor y a ser más eficientes. Me interesa especialmente la intersección entre la estrategia corporativa, la modelización analítica y las herramientas digitales para transformar procesos organizacionales.
+              </p>
+
+              <!-- Botones de Contacto Directo -->
+              <div class="hero-actions">
+                <a href="mailto:pta200336@gmail.com" class="btn btn-primary" title="Enviar correo directo a Pablo">
+                  <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                  <span>pta200336@gmail.com</span>
+                </a>
+
+                <a href="tel:639680316" class="btn btn-emerald" title="Llamar directamente">
+                  <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+                  <span>639 68 03 16</span>
+                </a>
+
+                <a href="#asistente" class="btn btn-secondary">
+                  <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/></svg>
+                  <span>Preguntar al Asistente IA</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Píldoras de Síntesis del Perfil -->
+          <div class="highlights-grid">
+            <div class="highlight-pill">
+              <div class="highlight-label">Formación Académica</div>
+              <div class="highlight-value">Doble Grado ADE + Ciencia de Datos</div>
+              <div style="font-size: 0.78rem; color: var(--text-dim); margin-top: 2px;">ESIC University (5.º curso)</div>
+            </div>
+
+            <div class="highlight-pill">
+              <div class="highlight-label">Habilidades Principales</div>
+              <div class="highlight-value">Excel Avanzado & Power BI</div>
+              <div style="font-size: 0.78rem; color: var(--text-dim); margin-top: 2px;">Modelos financieros y Dashboards</div>
+            </div>
+
+            <div class="highlight-pill">
+              <div class="highlight-label">Proyecto Destacado</div>
+              <div class="highlight-value">CircularHub (TFG)</div>
+              <div style="font-size: 0.78rem; color: var(--text-dim); margin-top: 2px;">Marketplace B2B Economía Circular</div>
+            </div>
+
+            <div class="highlight-pill">
+              <div class="highlight-label">Idiomas & Exp.</div>
+              <div class="highlight-value">Español, Inglés y Francés</div>
+              <div style="font-size: 0.78rem; color: var(--text-dim); margin-top: 2px;">Estancia formativa en Brighton (UK)</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         2. SECCIÓN DE PÍLDORAS DE VÍDEO (3 TARJETAS)
+         ========================================================================== -->
+    <section id="videos" class="videos-section">
+      <div class="container">
+        
+        <div class="section-header">
+          <span class="section-tag">Formato Rápido & Directo</span>
+          <h2 class="section-title">Píldoras de Vídeo</h2>
+          <p class="section-subtitle">Conoce mi propuesta de valor, proyectos y motivación en 30 segundos por clip.</p>
+        </div>
+
+        <div class="video-cards-grid">
+          
+          <!-- TARJETA 1: Elevator Pitch -->
+          <article class="video-card">
+            <div class="video-player-container">
+              <span class="video-badge-duration">
+                <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                30s
+              </span>
+
+              <video controls preload="metadata" data-src="videos/pitch.mp4">
+                <source src="videos/pitch.mp4" type="video/mp4">
+                Tu navegador no soporta el formato de vídeo HTML5.
+              </video>
+
+              <!-- Helper en caso de que falte el archivo en local -->
+              <div class="video-fallback-notice" id="fallback-pitch">
+                <div class="video-fallback-icon">🎬</div>
+                <strong>Vídeo pendiente de carga</strong>
+                <p>Coloca tu archivo de vídeo en:</p>
+                <div class="video-path-tag">videos/pitch.mp4</div>
+              </div>
+            </div>
+
+            <div class="video-content">
+              <span class="video-pill-topic topic-pitch">Presentación</span>
+              <h3 class="video-title">Elevator Pitch (30s)</h3>
+              <p class="video-desc">
+                Presentación de mi propuesta de valor única: cómo combino los fundamentos de Dirección Financiera y visión corporativa de ADE con la capacidad analítica y tecnológica de la Ciencia de Datos para generar impacto en la toma de decisiones.
+              </p>
+              <div class="video-meta-footer">
+                <span>Archivo: videos/pitch.mp4</span>
+                <span>Resolución HD / 30s</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- TARJETA 2: Proyecto Destacado -->
+          <article class="video-card">
+            <div class="video-player-container">
+              <span class="video-badge-duration">
+                <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                30s
+              </span>
+
+              <video controls preload="metadata" data-src="videos/proyecto.mp4">
+                <source src="videos/proyecto.mp4" type="video/mp4">
+                Tu navegador no soporta el formato de vídeo HTML5.
+              </video>
+
+              <div class="video-fallback-notice" id="fallback-proyecto">
+                <div class="video-fallback-icon">📊</div>
+                <strong>Vídeo pendiente de carga</strong>
+                <p>Coloca tu archivo de vídeo en:</p>
+                <div class="video-path-tag">videos/proyecto.mp4</div>
+              </div>
+            </div>
+
+            <div class="video-content">
+              <span class="video-pill-topic topic-project">Caso Práctico</span>
+              <h3 class="video-title">Proyecto Destacado (30s)</h3>
+              <p class="video-desc">
+                Explicación de <strong>CircularHub</strong> (TFG): marketplace B2B de economía circular para excedentes industriales. Detalle de mi contribución en la definición del plan de negocio, matriz DAFO, cuadro de KPIs, riesgos y análisis con Excel y Power BI.
+              </p>
+              <div class="video-meta-footer">
+                <span>Archivo: videos/proyecto.mp4</span>
+                <span>Resolución HD / 30s</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- TARJETA 3: Habilidades Blandas y Motivación en IA -->
+          <article class="video-card">
+            <div class="video-player-container">
+              <span class="video-badge-duration">
+                <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                30s
+              </span>
+
+              <video controls preload="metadata" data-src="videos/habilidades.mp4">
+                <source src="videos/habilidades.mp4" type="video/mp4">
+                Tu navegador no soporta el formato de vídeo HTML5.
+              </video>
+
+              <div class="video-fallback-notice" id="fallback-habilidades">
+                <div class="video-fallback-icon">💡</div>
+                <strong>Vídeo pendiente de carga</strong>
+                <p>Coloca tu archivo de vídeo en:</p>
+                <div class="video-path-tag">videos/habilidades.mp4</div>
+              </div>
+            </div>
+
+            <div class="video-content">
+              <span class="video-pill-topic topic-softskills">Cultura & IA</span>
+              <h3 class="video-title">Habilidades Blandas & IA (30s)</h3>
+              <p class="video-desc">
+                Mi perfil metodológico y ordenado, adaptabilidad y trabajo en equipo. Además, mi visión sobre la IA como palanca diaria para automatizar lo repetitivo, resolver retos analíticos y acelerar el aprendizaje y la resolución de problemas en las organizaciones.
+              </p>
+              <div class="video-meta-footer">
+                <span>Archivo: videos/habilidades.mp4</span>
+                <span>Resolución HD / 30s</span>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+       3. SECCIÓN DE ASISTENTE IA INTERACTIVO (GEMINI API)
+       ========================================================================== -->
+    <section id="asistente" class="ai-assistant-section">
+      <div class="container">
+        
+        <div class="section-header">
+          <span class="section-tag">Powered by Google Gemini</span>
+          <h2 class="section-title">Asistente Virtual de Pablo Torija</h2>
+          <p class="section-subtitle">Pregunta cualquier duda sobre mi formación, proyectos, herramientas y perfil profesional en tiempo real.</p>
+        </div>
+
+        <div class="chat-wrapper-card">
+          
+          <!-- Panel Lateral: Configuración Segura de Clave Gemini -->
+          <aside class="chat-sidebar">
+            <div class="sidebar-header">
+              <div class="bot-avatar-large">
+                <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+              </div>
+              <div class="sidebar-title">
+                <h3>Pablo IA Assistant</h3>
+                <p>Consulta mi perfil profesional</p>
+              </div>
+            </div>
+
+            <div class="config-card">
+              <div class="config-label">
+                <span>Gemini API Key</span>
+                <span id="keyStatusBadge" class="key-status-indicator inactive">● Sin clave</span>
+              </div>
+
+              <!-- Input Seguro con Toggle Ocultar/Mostrar -->
+              <div class="key-input-group">
+                <input type="password" id="geminiApiKey" class="key-input" placeholder="Introduce tu AI Studio Key..." autocomplete="off">
+                <button type="button" id="toggleKeyVisibility" class="btn-toggle-eye" aria-label="Mostrar u ocultar clave">
+                  <svg id="eyeIcon" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+                </button>
+              </div>
+
+              <div class="key-actions-row">
+                <button type="button" id="btnSaveKey" class="btn btn-primary btn-sm" style="flex: 1;">Guardar</button>
+                <button type="button" id="btnDeleteKey" class="btn btn-secondary btn-sm" title="Eliminar del navegador">Borrar</button>
+              </div>
+
+              <div style="margin-top: 4px;">
+                <label class="config-label" style="margin-bottom: 6px;">Modelo Gemini:</label>
+                <select id="modelSelect" class="model-select">
+                  <option value="gemini-3.8-flash" selected>gemini-3.8-flash (Oficial Google AI Studio)</option>
+                </select>
+              </div>
+
+              <div class="api-helper-note">
+                Tu clave se guarda exclusivamente en tu navegador (<strong>localStorage</strong>) y nunca se expone en el código ni en servidores externos.
+                <div style="margin-top: 6px;">
+                  ¿No tienes clave? Consíguela gratis en <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener noreferrer">Google AI Studio ↗</a>.
+                </div>
+              </div>
+
+              <div class="badge-secure-local">
+                <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+                <span>Privacidad local garantizada</span>
+              </div>
+            </div>
+          </aside>
+
+          <!-- Contenedor Principal del Chat -->
+          <div class="chat-main">
+            
+            <!-- Barra Superior del Chat -->
+            <div class="chat-header">
+              <div class="chat-header-info">
+                <span class="chat-header-title">Conversación con el Asistente</span>
+                <span class="chat-header-tag" id="currentModelBadge">gemini-3.8-flash</span>
+              </div>
+              <button type="button" id="btnClearChat" class="btn-clear-chat" title="Restablecer chat">
+                <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                <span>Limpiar chat</span>
+              </button>
+            </div>
+
+            <!-- Alerta visual de error (si ocurre) -->
+            <div id="chatErrorBanner" class="chat-error-banner">
+              <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+              <span id="chatErrorMessage">Ha ocurrido un error en la comunicación con la API.</span>
+            </div>
+
+            <!-- Historial de Mensajes -->
+            <div class="chat-messages" id="chatMessages">
+              <!-- Mensaje inicial de bienvenida -->
+              <div class="message assistant">
+                <div class="msg-avatar">PT</div>
+                <div class="msg-bubble">
+                  <p>¡Hola! Soy el asistente virtual del perfil profesional de <strong>Pablo Torija</strong>.</p>
+                  <p>Estoy aquí para responder cualquier pregunta sobre su formación en <strong>ADE y Ciencia de Datos</strong>, proyectos como <strong>CircularHub</strong>, habilidades en <strong>Excel, Power BI e IA</strong>, o formas de contacto directo.</p>
+                  <p>Puedes escribir tu pregunta o pulsar cualquiera de las sugerencias rápidas de abajo.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Preguntas Sugeridas Rápidas -->
+            <div class="suggested-questions-container">
+              <span class="suggested-title">Sugerencias:</span>
+              <button type="button" class="suggested-btn" data-query="¿Qué experiencia tienes en programación e IA?">¿Qué experiencia tienes en programación e IA?</button>
+              <button type="button" class="suggested-btn" data-query="Explícame brevemente el proyecto más difícil en el que has trabajado">Explícame brevemente el proyecto más difícil en el que has trabajado</button>
+              <button type="button" class="suggested-btn" data-query="¿Cuál es tu disponibilidad actual para incorporarte a un equipo?">¿Cuál es tu disponibilidad actual para incorporarte a un equipo?</button>
+              <button type="button" class="suggested-btn" data-query="¿Cómo combinas tu titulación de ADE con la Ciencia de Datos?">¿Cómo combinas ADE y Ciencia de Datos?</button>
+            </div>
+
+            <!-- Formulario de Entrada de Texto -->
+            <div class="chat-input-area">
+              <form id="chatForm" class="chat-form">
+                <input type="text" id="chatInput" class="chat-text-input" placeholder="Pregunta algo sobre el perfil de Pablo (ej: ¿Qué herramientas domina?)..." autocomplete="off">
+                <button type="submit" id="chatSendBtn" class="chat-send-btn">
+                  <span>Enviar</span>
+                  <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                </button>
+              </form>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         4. DETALLES DE TRAYECTORIA, COMPETENCIAS Y PROYECTOS
+         ========================================================================== -->
+    <section id="trayectoria" class="profile-details-section">
+      <div class="container">
+        
+        <div class="section-header">
+          <span class="section-tag">Base de Conocimiento Estructurada</span>
+          <h2 class="section-title">Trayectoria & Competencias</h2>
+          <p class="section-subtitle">Visión integral de las áreas donde Pablo aporta valor diferencial a las organizaciones.</p>
+        </div>
+
+        <div class="details-grid">
+          
+          <!-- Tarjeta 1: Formación y Negocio -->
+          <div class="detail-card">
+            <div class="detail-card-header">
+              <div class="detail-icon">🎓</div>
+              <div>
+                <h3 class="detail-title">Formación Académica</h3>
+                <span style="font-size: 0.8rem; color: var(--text-muted);">ESIC University (España)</span>
+              </div>
+            </div>
+            <ul class="detail-list">
+              <li class="detail-item">
+                <span class="detail-bullet">▹</span>
+                <div><strong>Doble Grado en ADE y Ciencia de Datos:</strong> Grado de ADE completado con éxito; actualmente cursando 5.º año centrado en analítica de datos.</div>
+              </li>
+              <li class="detail-item">
+                <span class="detail-bullet">▹</span>
+                <div><strong>Dirección Financiera:</strong> Sólidos fundamentos en valoración de empresas, WACC, CAPM, flujos de caja libre, VAN y necesidades operativas de fondos (NOF).</div>
+              </li>
+              <li class="detail-item">
+                <span class="detail-bullet">▹</span>
+                <div><strong>Estrategia Empresarial:</strong> Visión integral orientada a la toma de decisiones en organizaciones <em>Data-Driven</em>.</div>
+              </li>
+            </ul>
+            <div class="skill-tags-group">
+              <span class="skill-tag">Valoración Financiera</span>
+              <span class="skill-tag">WACC & CAPM</span>
+              <span class="skill-tag">Estrategia</span>
+              <span class="skill-tag">ESIC</span>
+            </div>
+          </div>
+
+          <!-- Tarjeta 2: Habilidades Técnicas y Datos -->
+          <div class="detail-card">
+            <div class="detail-card-header">
+              <div class="detail-icon">📊</div>
+              <div>
+                <h3 class="detail-title">Habilidades Técnicas & Datos</h3>
+                <span style="font-size: 0.8rem; color: var(--text-muted);">Modelización & Analítica</span>
+              </div>
+            </div>
+            <ul class="detail-list">
+              <li class="detail-item">
+                <span class="detail-bullet">▹</span>
+                <div><strong>Excel Avanzado:</strong> Elaboración de modelos financieros a 5 años (balance, cuenta de resultados, flujo de caja), tablas dinámicas, BUSCARV, análisis de ratios y escenarios.</div>
+              </li>
+              <li class="detail-item">
+                <span class="detail-bullet">▹</span>
+                <div><strong>Power BI:</strong> Creación de cuadros de mando y dashboards de ventas, devoluciones y presupuestos con KPIs visuales de negocio.</div>
+              </li>
+              <li class="detail-item">
+                <span class="detail-bullet">▹</span>
+                <div><strong>Datos & Cloud (Nivel Académico):</strong> Almacenamiento de datos, procesos ETL y computación en la nube con AWS.</div>
+              </li>
+            </ul>
+            <div class="skill-tags-group">
+              <span class="skill-tag">Excel Financiero</span>
+              <span class="skill-tag">Power BI</span>
+              <span class="skill-tag">Procesos ETL</span>
+              <span class="skill-tag">AWS Cloud</span>
+            </div>
+          </div>
+
+          <!-- Tarjeta 3: Proyectos Clave -->
+          <div class="detail-card">
+            <div class="detail-card-header">
+              <div class="detail-icon">🚀</div>
+              <div>
+                <h3 class="detail-title">Proyectos Relevantes</h3>
+                <span style="font-size: 0.8rem; color: var(--text-muted);">Aplicación Práctica</span>
+              </div>
+            </div>
+            <ul class="detail-list">
+              <li class="detail-item">
+                <span class="detail-bullet">▹</span>
+                <div><strong>CircularHub (TFG):</strong> Marketplace digital B2B para que industrias vendan excedentes en economía circular. Responsable del plan de negocio, DAFO, modelo RRHH, KPIs y análisis de datos.</div>
+              </li>
+              <li class="detail-item">
+                <span class="detail-bullet">▹</span>
+                <div><strong>Modelo Financiero a 5 Años:</strong> Proyección integral para una empresa del sector de aceites esenciales con análisis de ratios económicos y de liquidez.</div>
+              </li>
+              <li class="detail-item">
+                <span class="detail-bullet">▹</span>
+                <div><strong>Dashboard de Retail en Power BI:</strong> Cuadro de mando ejecutivo sobre ventas, desviaciones de presupuesto y control de devoluciones.</div>
+              </li>
+            </ul>
+            <div class="skill-tags-group">
+              <span class="skill-tag">CircularHub B2B</span>
+              <span class="skill-tag">Modelos 5 Años</span>
+              <span class="skill-tag">Economía Circular</span>
+            </div>
+          </div>
+
+          <!-- Tarjeta 4: Idiomas & Perfil Humano -->
+          <div class="detail-card">
+            <div class="detail-card-header">
+              <div class="detail-icon">🌍</div>
+              <div>
+                <h3 class="detail-title">Habilidades Blandas & Idiomas</h3>
+                <span style="font-size: 0.8rem; color: var(--text-muted);">Cultura Internacional</span>
+              </div>
+            </div>
+            <ul class="detail-list">
+              <li class="detail-item">
+                <span class="detail-bullet">▹</span>
+                <div><strong>Idiomas:</strong> Español (nativo), Inglés y Francés.</div>
+              </li>
+              <li class="detail-item">
+                <span class="detail-bullet">▹</span>
+                <div><strong>Experiencia Internacional:</strong> Ha vivido en Brighton (Reino Unido), lo que reforzó su agilidad de adaptación a entornos multiculturales y resolución autónoma.</div>
+              </li>
+              <li class="detail-item">
+                <span class="detail-bullet">▹</span>
+                <div><strong>Cualidades Clave:</strong> Metódico, ordenado, facilidad innata para el trabajo en equipo interdisciplinar y curiosidad constante por la innovación tecnológica.</div>
+              </li>
+            </ul>
+            <div class="skill-tags-group">
+              <span class="skill-tag">Español</span>
+              <span class="skill-tag">Inglés</span>
+              <span class="skill-tag">Francés</span>
+              <span class="skill-tag">Brighton (UK)</span>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- ==========================================================================
+       FOOTER Y CONTACTO
+       ========================================================================== -->
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <div class="nav-brand">
+        <div class="nav-avatar-mini">PT</div>
+        <div class="nav-title" style="text-align: left;">
+          <span class="nav-name">Pablo Torija</span>
+          <span class="nav-role">ADE & Ciencia de Datos · Madrid</span>
+        </div>
+      </div>
+
+      <p style="color: var(--text-muted); max-width: 600px; font-size: 0.9rem;">
+        ¿Interesado en mi perfil para proyectos de análisis de datos, finanzas o negocio? Hablemos directamente.
+      </p>
+
+      <div class="footer-contacts">
+        <a href="mailto:pta200336@gmail.com" class="footer-contact-link">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+          <span>pta200336@gmail.com</span>
+        </a>
+        <a href="tel:639680316" class="footer-contact-link">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+          <span>639 68 03 16</span>
+        </a>
+      </div>
+
+      <div class="footer-credits">
+        <p>© <span id="currentYear"></span> Pablo Torija. Desarrollado para despliegue en GitHub Pages.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==========================================================================
+       JAVASCRIPT: ASISTENTE GEMINI, MANEJO DE VÍDEOS Y LÓGICA DE INTERACCIÓN
+       ========================================================================== -->
+  <script>
+    (function() {
+      'use strict';
+
+      // 1. Inyección estricta del System Instruction y Perfil Profesional
+      const SYSTEM_INSTRUCTION_TEXT = `Eres el asistente virtual del perfil profesional de Pablo Torija. Responde en español, salvo que el reclutador escriba en otro idioma. Responde ÚNICAMENTE con la información de su perfil profesional. Si te preguntan por un dato que no aparece en el perfil (como enlaces a redes sociales, certificaciones concretas, fechas exactas, jornada, modalidad o incorporación), indica con educación que no dispones de ese dato en el perfil y sugiere contactar directamente con Pablo a través de su correo (pta200336@gmail.com) o teléfono (639680316). No inventes empresas, cifras, fechas, certificaciones ni tecnologías que no aparezcan en el texto. Mantén un tono cercano y profesional, con respuestas breves y claras.
+
+# PERFIL PROFESIONAL DE PABLO TORIJA
+(Base de conocimiento del asistente virtual. Responde solo con esta información.)
+
+## 1. DATOS BÁSICOS
+- Nombre: Pablo Torija
+- Titular profesional: Graduado en ADE y estudiante de último año de Ciencia de Datos, con perfil que une negocio y tecnología.
+- Ubicación: Madrid, España.
+- Correo electrónico: pta200336@gmail.com
+- Teléfono: 639680316
+- Resumen: Combino visión de negocio y análisis de datos para ayudar a las empresas a decidir mejor y a ser más eficientes. Me interesa la intersección entre negocio y tecnología: análisis de datos y herramientas digitales para mejorar procesos y eficiencia organizacional.
+
+## 2. FORMACIÓN ACADÉMICA
+- Titulación: Doble Grado en ADE y Ciencia de Datos, ESIC University (España).
+- Estado académico: Ha completado la parte de ADE y cursa el último año (5.º), centrado en Ciencia de Datos.
+- Asignaturas y áreas relevantes: Dirección Financiera (valoración de empresas, WACC, CAPM, VAN, flujos de caja, necesidades operativas de fondos), modelización financiera en Excel, estrategia empresarial, Data-Driven Companies, almacenamiento de datos y procesos ETL, cloud computing con AWS y Power BI.
+- Trabajo de Fin de Grado: CircularHub (ver sección de Proyectos).
+
+## 3. HABILIDADES TÉCNICAS
+- Excel: modelos financieros a 5 años (balance, cuenta de resultados y flujo de caja), tablas dinámicas, formato condicional, BUSCARV, análisis de datos y ratios.
+- Power BI: dashboards de ventas, devoluciones y presupuesto con KPIs, y gráficas de visualización de datos.
+- Inteligencia artificial: uso diario de herramientas de IA para resolver ejercicios y consultar dudas, tanto en la universidad como en las prácticas.
+- Análisis de datos y negocio: análisis de datos aplicado a negocio y mejora de procesos.
+- Datos y cloud (nivel académico): conocimientos de almacenamiento de datos, procesos ETL y cloud computing con AWS a nivel académico.
+
+## 4. PROYECTOS
+1) CircularHub (Trabajo de Fin de Grado)
+- Qué es: Marketplace digital B2B para que las empresas industriales vendan y reutilicen sus excedentes de materiales, dentro de la economía circular, con el objetivo de reducir residuos.
+- Equipo: Realizado junto a dos cofundadores.
+- Contribución de Pablo: definición del plan de negocio (análisis DAFO, estructura organizativa y modelo de recursos humanos), cuadro de KPIs y riesgos, bibliografía en formato APA 7 y versión en presentación del plan.
+- Herramientas: Excel y Power BI para gráficas y análisis de datos.
+
+2) Modelo financiero a 5 años (Dirección Financiera II, ESIC)
+- Descripción: Proyección de balance, cuenta de resultados y flujo de caja en Excel para una empresa de aceites esenciales, con análisis de ratios y conclusiones.
+
+3) Dashboard en Power BI (presentación oral)
+- Descripción: Cuadro de mando sobre ventas minoristas, devoluciones y presupuesto, con KPIs.
+
+## 5. IDIOMAS Y EXPERIENCIA INTERNACIONAL
+- Idiomas: español, inglés y francés.
+- Experiencia internacional: Ha vivido en Brighton (Reino Unido), experiencia que le ayudó a desenvolverse en entornos nuevos y en otro idioma.
+
+## 6. HABILIDADES BLANDAS Y PRÁCTICAS
+- Habilidades blandas: Muy ordenado, gran capacidad de adaptación al cambio, facilidad para el trabajo en equipo, curiosidad por la tecnología, las finanzas y el emprendimiento. En CircularHub participó en organizar la estructura completa del plan junto a sus cofundadores.
+- Prácticas y uso de IA: Utiliza la inteligencia artificial en sus prácticas para consultar dudas, y en la universidad para resolver ejercicios y aprender más rápido.
+
+## 7. MOTIVACIÓN EN IA
+- Le motiva la inteligencia artificial porque automatiza tareas repetitivas, acelera el análisis de datos y permite dedicar más tiempo a tomar decisiones. La usa a diario para resolver dudas y aprender más rápido.
+
+## 8. DISPONIBILIDAD Y CONTACTO
+- Objetivo: Busca oportunidades profesionales y de prácticas en análisis de datos y negocio.
+- Condiciones: Los detalles de jornada, modalidad (presencial o remoto) y fecha de incorporación se acuerdan directamente con él, por lo que ante esas preguntas se sugiere contactar con Pablo.
+- Contacto directo: Correo electrónico (pta200336@gmail.com) o teléfono (639680316).`;
+
+      // 2. Elementos DOM
+      const apiKeyInput = document.getElementById('geminiApiKey');
+      const toggleKeyBtn = document.getElementById('toggleKeyVisibility');
+      const eyeIcon = document.getElementById('eyeIcon');
+      const btnSaveKey = document.getElementById('btnSaveKey');
+      const btnDeleteKey = document.getElementById('btnDeleteKey');
+      const keyStatusBadge = document.getElementById('keyStatusBadge');
+      const modelSelect = document.getElementById('modelSelect');
+      const currentModelBadge = document.getElementById('currentModelBadge');
+      
+      const chatMessages = document.getElementById('chatMessages');
+      const chatForm = document.getElementById('chatForm');
+      const chatInput = document.getElementById('chatInput');
+      const chatSendBtn = document.getElementById('chatSendBtn');
+      const btnClearChat = document.getElementById('btnClearChat');
+      const chatErrorBanner = document.getElementById('chatErrorBanner');
+      const chatErrorMessage = document.getElementById('chatErrorMessage');
+
+      // Año en footer
+      const yearEl = document.getElementById('currentYear');
+      if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+      // Historial conversacional para Gemini ({ role: 'user'|'model', parts: [{ text }] })
+      let chatHistory = [];
+
+      // 3. Manejo de LocalStorage para la API Key
+      const STORAGE_KEY = 'pablo_torija_gemini_key';
+
+      function loadStoredKey() {
+        const savedKey = localStorage.getItem(STORAGE_KEY);
+        if (savedKey) {
+          apiKeyInput.value = savedKey;
+          updateKeyStatus(true);
+        } else {
+          updateKeyStatus(false);
+        }
+      }
+
+      function updateKeyStatus(hasKey) {
+        if (hasKey) {
+          keyStatusBadge.className = 'key-status-indicator active';
+          keyStatusBadge.textContent = '● Clave configurada';
+        } else {
+          keyStatusBadge.className = 'key-status-indicator inactive';
+          keyStatusBadge.textContent = '● Sin clave';
+        }
+      }
+
+      btnSaveKey.addEventListener('click', () => {
+        const key = apiKeyInput.value.trim();
+        if (key) {
+          localStorage.setItem(STORAGE_KEY, key);
+          updateKeyStatus(true);
+          hideError();
+          showNotificationMessage('Clave guardada con éxito en tu navegador.', 'assistant');
+        } else {
+          showError('Por favor, introduce una API Key válida antes de guardar.');
+        }
+      });
+
+      btnDeleteKey.addEventListener('click', () => {
+        localStorage.removeItem(STORAGE_KEY);
+        apiKeyInput.value = '';
+        updateKeyStatus(false);
+        showNotificationMessage('Clave eliminada del almacenamiento local.', 'assistant');
+      });
+
+      // Toggle visibilidad clave
+      toggleKeyBtn.addEventListener('click', () => {
+        const isPassword = apiKeyInput.type === 'password';
+        apiKeyInput.type = isPassword ? 'text' : 'password';
+        eyeIcon.innerHTML = isPassword 
+          ? '<path stroke-linecap="round" stroke-linejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l18 18"/>'
+          : '<path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>';
+      });
+
+      // Cambio de modelo
+      modelSelect.addEventListener('change', () => {
+        currentModelBadge.textContent = modelSelect.value;
+      });
+
+      // 4. Utilidades de Renderizado y Markdown Ligero
+      function escapeHtml(text) {
+        const div = document.createElement('div');
+        div.textContent = text;
+        return div.innerHTML;
+      }
+
+      function parseMarkdown(text) {
+        let safe = escapeHtml(text);
+
+        // Negritas: **texto** o __texto__
+        safe = safe.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+        safe = safe.replace(/__(.*?)__/g, '<strong>$1</strong>');
+
+        // Cursivas: *texto* o _texto_
+        safe = safe.replace(/\*([^\*]+)\*/g, '<em>$1</em>');
+
+        // Enlaces automáticos a email y teléfono
+        safe = safe.replace(/([a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,})/g, '<a href="mailto:$1">$1</a>');
+        safe = safe.replace(/(\b639\s?68\s?03\s?16\b)/g, '<a href="tel:639680316">$1</a>');
+
+        // Saltos de línea y listas
+        const lines = safe.split('\n');
+        let inList = false;
+        let htmlResult = '';
+
+        for (let line of lines) {
+          const trimmed = line.trim();
+          if (trimmed.startsWith('- ') || trimmed.startsWith('• ') || trimmed.startsWith('* ')) {
+            if (!inList) {
+              htmlResult += '<ul>';
+              inList = true;
+            }
+            htmlResult += `<li>${trimmed.substring(2)}</li>`;
+          } else {
+            if (inList) {
+              htmlResult += '</ul>';
+              inList = false;
+            }
+            if (trimmed.length > 0) {
+              htmlResult += `<p>${line}</p>`;
+            }
+          }
+        }
+        if (inList) htmlResult += '</ul>';
+
+        return htmlResult || '<p></p>';
+      }
+
+      function scrollToBottom() {
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+      }
+
+      function appendMessage(sender, text) {
+        const msgWrapper = document.createElement('div');
+        msgWrapper.className = `message ${sender}`;
+
+        const avatar = document.createElement('div');
+        avatar.className = 'msg-avatar';
+        avatar.textContent = sender === 'user' ? 'Tú' : 'PT';
+
+        const bubble = document.createElement('div');
+        bubble.className = 'msg-bubble';
+        bubble.innerHTML = parseMarkdown(text);
+
+        msgWrapper.appendChild(avatar);
+        msgWrapper.appendChild(bubble);
+        chatMessages.appendChild(msgWrapper);
+
+        scrollToBottom();
+      }
+
+      function showNotificationMessage(text) {
+        appendMessage('assistant', text);
+      }
+
+      // Typing Indicator
+      let currentTypingEl = null;
+      function showTyping() {
+        if (currentTypingEl) return;
+        currentTypingEl = document.createElement('div');
+        currentTypingEl.className = 'message assistant';
+        currentTypingEl.innerHTML = `
+          <div class="msg-avatar">PT</div>
+          <div class="typing-indicator" style="display: flex; align-items: center; gap: 8px;">
+            <div style="display: flex; align-items: center; gap: 5px;">
+              <div class="typing-dot"></div>
+              <div class="typing-dot"></div>
+              <div class="typing-dot"></div>
+            </div>
+            <span style="font-size: 0.75rem; color: var(--text-dim);">Redactando respuesta...</span>
+          </div>
+        `;
+        chatMessages.appendChild(currentTypingEl);
+        scrollToBottom();
+      }
+
+      function hideTyping() {
+        if (currentTypingEl && currentTypingEl.parentNode) {
+          currentTypingEl.parentNode.removeChild(currentTypingEl);
+          currentTypingEl = null;
+        }
+      }
+
+      function showError(message) {
+        chatErrorMessage.textContent = message;
+        chatErrorBanner.classList.add('show');
+        scrollToBottom();
+      }
+
+      function hideError() {
+        chatErrorBanner.classList.remove('show');
+      }
+
+      // 5. Envío de Mensaje a la API de Google Gemini (v1beta REST)
+      async function handleSendMessage(messageText) {
+        const userText = messageText || chatInput.value.trim();
+        if (!userText) return;
+
+        hideError();
+
+        // Obtener clave
+        const apiKey = apiKeyInput.value.trim() || localStorage.getItem(STORAGE_KEY);
+        if (!apiKey) {
+          showError('Se requiere una Gemini API Key para responder. Por favor, introduce tu clave en el panel izquierdo (es gratis en Google AI Studio y 100% privada).');
+          apiKeyInput.focus();
+          return;
+        }
+
+        // Renderizar mensaje del usuario
+        appendMessage('user', userText);
+        chatInput.value = '';
+        chatSendBtn.disabled = true;
+
+        // Añadir al historial conversacional de Gemini
+        chatHistory.push({
+          role: 'user',
+          parts: [{ text: userText }]
+        });
+
+        showTyping();
+
+        const selectedModel = modelSelect.value || 'gemini-3.8-flash';
+        const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(selectedModel)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+
+        const requestBody = {
+          system_instruction: {
+            parts: [{ text: SYSTEM_INSTRUCTION_TEXT }]
+          },
+          contents: chatHistory,
+          generationConfig: {
+            temperature: 0.3,
+            maxOutputTokens: 2048
+          }
+        };
+
+        async function fetchModelResponse(model) {
+          const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+          const controller = new AbortController();
+          const timeoutId = setTimeout(() => controller.abort(), 35000);
+
+          try {
+            const resp = await fetch(endpoint, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(requestBody),
+              signal: controller.signal
+            });
+            clearTimeout(timeoutId);
+            const json = await resp.json();
+            return { ok: resp.ok, status: resp.status, data: json };
+          } catch (err) {
+            clearTimeout(timeoutId);
+            return { ok: false, status: 0, error: err };
+          }
+        }
+
+        try {
+          let result = await fetchModelResponse('gemini-3.8-flash');
+
+          // Si hay pico temporal de alta demanda (503 / 429), pausamos 2.5s y reintentamos con gemini-3.8-flash
+          const isHighDemand = !result.ok && (
+            result.status === 503 ||
+            result.status === 429 ||
+            (result.data && result.data.error && /high demand|temporarily unavailable|overloaded/i.test(result.data.error.message))
+          );
+
+          if (isHighDemand) {
+            await new Promise(r => setTimeout(r, 2500));
+            result = await fetchModelResponse('gemini-3.8-flash');
+          }
+
+          hideTyping();
+          chatSendBtn.disabled = false;
+
+          if (!result.ok) {
+            let errMsg = 'Error al comunicar con la API de Gemini.';
+            if (result.status === 400) {
+              errMsg = 'API Key inválida o solicitud no admitida. Verifica tu clave de Google AI Studio.';
+            } else if (result.status === 403) {
+              errMsg = 'Permiso denegado. Revisa los permisos de tu clave en Google AI Studio.';
+            } else if (result.status === 429 || result.status === 503 || (result.data && result.data.error && /high demand/i.test(result.data.error.message))) {
+              errMsg = 'Google AI Studio tiene un pico de demanda momentáneo. Espera unos segundos y vuelve a pulsar la pregunta.';
+            } else if (result.data && result.data.error && result.data.error.message) {
+              errMsg = `Error de API: ${result.data.error.message}`;
+            } else if (result.error && result.error.name === 'AbortError') {
+              errMsg = 'El servidor tardó más de lo esperado. Por favor reintenta la pregunta.';
+            }
+            showError(errMsg);
+            return;
+          }
+
+          const data = result.data;
+
+          // Extraer respuesta del modelo filtrando bloques de pensamiento (thought)
+          const candidate = data.candidates && data.candidates[0];
+          let botReply = '';
+
+          if (candidate && candidate.content && candidate.content.parts) {
+            const visibleParts = candidate.content.parts
+              .filter(p => !p.thought && typeof p.text === 'string' && p.text.trim().length > 0)
+              .map(p => p.text);
+
+            if (visibleParts.length > 0) {
+              botReply = visibleParts.join('\n\n');
+            } else {
+              const allTexts = candidate.content.parts
+                .filter(p => typeof p.text === 'string' && p.text.trim().length > 0)
+                .map(p => p.text);
+              if (allTexts.length > 0) {
+                botReply = allTexts[allTexts.length - 1];
+              }
+            }
+          }
+
+          if (botReply) {
+            chatHistory.push({
+              role: 'model',
+              parts: [{ text: botReply }]
+            });
+            appendMessage('assistant', botReply);
+          } else {
+            showError('El modelo no devolvió texto visible. Inténtalo de nuevo o reformula la pregunta.');
+          }
+
+        } catch (networkError) {
+          clearTimeout(timeoutId);
+          hideTyping();
+          chatSendBtn.disabled = false;
+
+          if (networkError.name === 'AbortError') {
+            showError('El modelo tardó más de 35 segundos en responder. Prueba a seleccionar el modelo gemini-1.5-flash en el panel izquierdo para una respuesta más rápida.');
+          } else {
+            showError('Error de conexión o bloqueo de red. Por favor revisa tu conexión a internet.');
+          }
+          console.error('Fetch error:', networkError);
+        }
+      }
+
+      // Eventos de formulario
+      chatForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        handleSendMessage();
+      });
+
+      // Botón limpiar chat
+      btnClearChat.addEventListener('click', () => {
+        chatHistory = [];
+        chatMessages.innerHTML = '';
+        hideError();
+        appendMessage('assistant', '¡Chat reiniciado! Estoy listo para responder más preguntas sobre el perfil de Pablo Torija.');
+      });
+
+      // Botones de preguntas sugeridas rápidas
+      document.querySelectorAll('.suggested-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const query = btn.getAttribute('data-query');
+          if (query) {
+            handleSendMessage(query);
+          }
+        });
+      });
+
+      // 6. Manejo Robusto de Fallbacks de Vídeo Local
+      // Si el vídeo no existe aún en la carpeta "videos/", informa amablemente sin romper el diseño
+      function setupVideoFallbacks() {
+        const videos = document.querySelectorAll('video');
+        videos.forEach(video => {
+          video.addEventListener('error', function() {
+            const src = video.getAttribute('data-src') || '';
+            let fallbackId = '';
+            if (src.includes('pitch')) fallbackId = 'fallback-pitch';
+            else if (src.includes('proyecto')) fallbackId = 'fallback-proyecto';
+            else if (src.includes('habilidades')) fallbackId = 'fallback-habilidades';
+
+            if (fallbackId) {
+              const fallbackEl = document.getElementById(fallbackId);
+              if (fallbackEl) fallbackEl.classList.add('show');
+            }
+          }, true);
+        });
+      }
+
+      // Inicialización
+      loadStoredKey();
+      setupVideoFallbacks();
+
+    })();
+  </script>
+</body>
+</html>

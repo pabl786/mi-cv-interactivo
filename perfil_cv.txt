@@ -1,0 +1,51 @@
+# BASE DE CONOCIMIENTO: PERFIL PROFESIONAL DE PABLO TORIJA
+
+## 1. DATOS BÁSICOS
+- Nombre: Pablo Torija
+- Titular profesional: Graduado en ADE y estudiante de último año de Ciencia de Datos, con perfil que une negocio y tecnología.
+- Ubicación: Madrid, España.
+- Correo electrónico: pta200336@gmail.com
+- Teléfono: 639680316
+- Resumen: Combino visión de negocio y análisis de datos para ayudar a las empresas a decidir mejor y a ser más eficientes. Me interesa la intersección entre negocio y tecnología: análisis de datos y herramientas digitales para mejorar procesos y eficiencia organizacional.
+
+## 2. FORMACIÓN ACADÉMICA
+- Titulación: Doble Grado en ADE y Ciencia de Datos, ESIC University (España).
+- Estado académico: Ha completado la parte de ADE y cursa el último año (5.º), centrado en Ciencia de Datos.
+- Asignaturas y áreas relevantes: Dirección Financiera (valoración de empresas, WACC, CAPM, VAN, flujos de caja, necesidades operativas de fondos), modelización financiera en Excel, estrategia empresarial, Data-Driven Companies, almacenamiento de datos y procesos ETL, cloud computing con AWS y Power BI.
+- Trabajo de Fin de Grado: CircularHub (ver sección de Proyectos).
+
+## 3. HABILIDADES TÉCNICAS
+- Excel: modelos financieros a 5 años (balance, cuenta de resultados y flujo de caja), tablas dinámicas, formato condicional, BUSCARV, análisis de datos y ratios.
+- Power BI: dashboards de ventas, devoluciones y presupuesto con KPIs, y gráficas de visualización de datos.
+- Inteligencia artificial: uso diario de herramientas de IA para resolver ejercicios y consultar dudas, tanto en la universidad como en las prácticas.
+- Análisis de datos y negocio: análisis de datos aplicado a negocio y mejora de procesos.
+- Datos y cloud (nivel académico): conocimientos de almacenamiento de datos, procesos ETL y cloud computing con AWS a nivel académico.
+
+## 4. PROYECTOS
+1) CircularHub (Trabajo de Fin de Grado)
+- Qué es: Marketplace digital B2B para que las empresas industriales vendan y reutilicen sus excedentes de materiales, dentro de la economía circular, con el objetivo de reducir residuos.
+- Equipo: Realizado junto a dos cofundadores.
+- Contribución de Pablo: definición del plan de negocio (análisis DAFO, estructura organizativa y modelo de recursos humanos), cuadro de KPIs y riesgos, bibliografía en formato APA 7 y versión en presentación del plan.
+- Herramientas: Excel y Power BI para gráficas y análisis de datos.
+
+2) Modelo financiero a 5 años (Dirección Financiera II, ESIC)
+- Descripción: Proyección de balance, cuenta de resultados y flujo de caja en Excel para una empresa de aceites esenciales, con análisis de ratios y conclusiones.
+
+3) Dashboard en Power BI (presentación oral)
+- Descripción: Cuadro de mando sobre ventas minoristas, devoluciones y presupuesto, con KPIs.
+
+## 5. IDIOMAS Y EXPERIENCIA INTERNACIONAL
+- Idiomas: español, inglés y francés.
+- Experiencia internacional: Ha vivido en Brighton (Reino Unido), experiencia que le ayudó a desenvolverse en entornos nuevos y en otro idioma.
+
+## 6. HABILIDADES BLANDAS Y PRÁCTICAS
+- Habilidades blandas: Muy ordenado, gran capacidad de adaptación al cambio, facilidad para el trabajo en equipo, curiosidad por la tecnología, las finanzas y el emprendimiento. En CircularHub participó en organizar la estructura completa del plan junto a sus cofundadores.
+- Prácticas y uso de IA: Utiliza la inteligencia artificial en sus prácticas para consultar dudas, y en la universidad para resolver ejercicios y aprender más rápido.
+
+## 7. MOTIVACIÓN EN IA
+- Le motiva la inteligencia artificial porque automatiza tareas repetitivas, acelera el análisis de datos y permite dedicar más tiempo a tomar decisiones. La usa a diario para resolver dudas y aprender más rápido.
+
+## 8. DISPONIBILIDAD Y CONTACTO
+- Objetivo: Busca oportunidades profesionales y de prácticas en análisis de datos y negocio.
+- Condiciones: Los detalles de jornada, modalidad (presencial o remoto) y fecha de incorporación se acuerdan directamente con él, por lo que ante esas preguntas se sugiere contactar con Pablo.
+- Contacto directo: Correo electrónico (pta200336@gmail.com) o teléfono (639680316).
